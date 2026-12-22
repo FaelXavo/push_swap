@@ -1,6 +1,5 @@
 NAME = push_swap.a
-LIBFT = ./libFT/libft.a
-PRINTF = ./printf/libftprintf.a
+LIBFT = ./libft/libft.a
 CC = cc
 SRCS = 
 
@@ -10,7 +9,7 @@ OBJS := $(SRCS:.c=.o)
 all: ${NAME}
 
 ${NAME}: ${OBJS}
-		make -C ./libFT
+		make -C ./libft
 		cp $(LIBFT) $(NAME)
 		ar -rcs ${NAME} ${OBJS}
 %.o: %.c
