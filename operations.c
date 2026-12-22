@@ -6,7 +6,7 @@
 /*   By: rafxavie <rafxavie@student.42berlin.d      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 17:59:00 by rafxavie          #+#    #+#             */
-/*   Updated: 2026/12/22 19:47:23 by rafxavie         ###   ########.fr       */
+/*   Updated: 2026/12/22 20:02:13 by rafxavie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,18 +37,24 @@ ssize_t	push(t_stack *s1, t_stack *s2)
 	if (s2->size == 0)
 		return (0);
 	s1->data[get_previous_index(s1->top, s1->length)] = s2->data[s2->top];
-	s1->top = get_previous_index(s1->top, s1->length);
+	reverse_rotate(s1);	
 	s2->data[s2->top] = 0;
-	s2->top = get_next_index(s2->top, s2->length);
+	rotate(s2);
 	return (1);
 }
 
 ssize_t rotate(t_stack *s)
 {
-	return 0;
+	if (s == NULL)
+		return (-1);
+	s->top = get_next_index(s->top, s->length);
+	return (1);
 }
 
 ssize_t reverse_rotate(t_stack *s)
 {
-	return 0;
+	if (s == NULL)
+		return (-1);
+	s->top = get_previous_index(s->top, s->length);
+	return (1);
 }
