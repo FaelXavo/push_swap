@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: rafxavie <rafxavie@student.42berlin.d      +#+  +:+       +#+        */
+/*   By: antouba <antouba@student.42berlin.de>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 16:31:26 by rafxavie          #+#    #+#             */
-/*   Updated: 2026/12/22 16:51:33 by rafxavie         ###   ########.fr       */
+/*   Updated: 2026/12/22 17:47:12 by antouba          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,12 +29,19 @@ static int	*atoi_arr(int len, char *str_arr[])
 int main(int argc, char *argv[])
 {
 	t_stack a;
+	t_stack b;
 	int	i = 0;
-	int	len = argc -1;	
-	a.data = atoi_arr(len, argv + 1);
-	while(i < argc)
+	a.data = atoi_arr(argc - 1, argv + 1);
+	a.length = argc - 1;
+	a.size = argc - 1;
+	a.top_index = 0;
+	b.data = (int *)malloc((argc - 1) * sizeof(int));
+	b.length = argc - 1;
+	b.size = 0;
+	b.top_index = 0;
+	while(i < argc - 1)
 	{
-		ft_printf("num args: %d \n%d, ", len ,a.data[i]);
+		ft_printf("num args: %d \n%d, ", argc - 1 ,a.data[i]);
 		i++;
 	}
 }

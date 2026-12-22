@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: rafxavie <rafxavie@student.42berlin.d      +#+  +:+       +#+        */
+/*   By: antouba <antouba@student.42berlin.de>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 16:31:32 by rafxavie          #+#    #+#             */
-/*   Updated: 2026/12/22 16:31:33 by rafxavie         ###   ########.fr       */
+/*   Updated: 2026/12/22 17:45:55 by antouba          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@
 typedef struct	s_stack
 {
 	int		*data;
-	int		*length;
+	int		length;
 	int		size;
 	int		top_index;
 }					t_stack;
