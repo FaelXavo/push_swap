@@ -6,7 +6,7 @@
 /*   By: antouba <antouba@student.42berlin.de>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 16:31:32 by rafxavie          #+#    #+#             */
-/*   Updated: 2026/12/22 17:55:39 by rafxavie         ###   ########.fr       */
+/*   Updated: 2026/12/22 19:02:29 by rafxavie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,8 +20,17 @@ typedef struct	s_stack
 	int		*data;
 	int		length;
 	int		size;
-	int		top_index;
+	int		top;
 }					t_stack;
+
+double	compute_disorder(t_stack a);
+
+ssize_t	swap(t_stack *s);
+ssize_t	push(t_stack *s, t_stack *s2);
+ssize_t rotate(t_stack *s);
+ssize_t reverse_rotate(t_stack *s);
+int		get_next_index(t_stack *s);
+int		get_previous_index(t_stack *s);
 
 ssize_t	sa(t_stack a);
 ssize_t	sb(t_stack b);
@@ -34,6 +43,5 @@ ssize_t	rr(t_stack a, t_stack b);
 ssize_t	rra(t_stack a);
 ssize_t	rrb(t_stack b);
 ssize_t	rrr(t_stack a, t_stack b);
-double	compute_disorder(t_stack a);
 
 #endif
