@@ -6,12 +6,33 @@
 /*   By: antouba <antouba@student.42berlin.de>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 16:31:26 by rafxavie          #+#    #+#             */
-/*   Updated: 2026/12/22 18:51:52 by rafxavie         ###   ########.fr       */
+/*   Updated: 2026/12/22 19:49:53 by rafxavie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h" 
- 
+
+static void print_stacks(int len, t_stack a, t_stack b)
+{
+	int i;
+	int	x;
+	int	y;
+
+	i = 0;
+	x = a.top;
+	y = b.top;
+
+	ft_printf("a\tb:\n");
+	while(i < len)
+	{
+		ft_printf("%d\t%d\n", a.data[x], b.data[y]);
+		i++;
+		x = get_next_index(x, len);
+		y = get_next_index(y, len);
+	}
+	ft_printf("\n");
+} 
+
 static int	*atoi_arr(int len, char *str_arr[])
 {
 	int i = 0;
@@ -30,7 +51,6 @@ int main(int argc, char *argv[])
 {
 	t_stack a;
 	t_stack b;
-	int	i = 0;
 
 	a.data = atoi_arr(argc - 1, argv + 1);
 	a.length = argc - 1;
@@ -42,17 +62,14 @@ int main(int argc, char *argv[])
 	b.size = 0;
 	b.top = 0;
 
-	while(i < argc - 1)
-	{
-		ft_printf("original: %d\n", a.data[i]);
-		i++;
-	}
+	print_stacks(argc -1, a, b);	
+	push(&b, &a);
+	print_stacks(argc -1, a, b);	
+	push(&b, &a);
+	print_stacks(argc -1, a, b);	
+	push(&b, &a);
+	print_stacks(argc - 1, a, b);
 
-	swap(&a);
-	i = 0;
-	while(i < argc - 1)
-	{
-		ft_printf("after:%d\n", a.data[i]);
-		i++;
-	}
+	free(a.data);
+	free(b.data);
 }
