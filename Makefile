@@ -1,21 +1,26 @@
-NAME = push_swap.a
-LIBFT = ./libft/libft.a
-CC = cc
-SRCS = 
+NAME = push_swap
 
-CFLAGS = -Wall -Wextra -Werror
+LIBFT = ./libft/libft.a
+
+CC = cc -Wall -Wextra -Werror
+
+SRCS =	push_swap.c \
+		parse.c \
+		operations.c \
+		helpers.c
+
 OBJS := $(SRCS:.c=.o)
 
 all: ${NAME}
 
 ${NAME}: ${OBJS}
 		make -C ./libft
-		cp $(LIBFT) $(NAME)
-		ar -rcs ${NAME} ${OBJS}
-%.o: %.c
-		${CC} ${CFLAGS} -c $< -o $@
+		$(CC) $(OBJS) $(LIBFT) -o $(NAME)
+
 clean:
 		rm -f $(OBJS)
+
 fclean: clean
 		rm -f $(NAME)
+
 re: fclean all
