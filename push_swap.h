@@ -6,7 +6,7 @@
 /*   By: antouba <antouba@student.42berlin.de>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 16:31:32 by rafxavie          #+#    #+#             */
-/*   Updated: 2026/12/23 14:56:06 by antouba          ###   ########.fr       */
+/*   Updated: 2026/12/23 15:51:52 by antouba          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,9 @@ typedef struct	s_stack
 }					t_stack;
 
 int		max(int n1, int n2);
+int		ft_strcmp(const char *s1, const char *s2);
 t_bool	is_ss_eq(char *s1, char *s2);
+size_t	num_length(int n);
 int		*parse(int argc, char **argv);
 
 double	compute_disorder(t_stack a);

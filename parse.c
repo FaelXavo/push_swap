@@ -6,7 +6,7 @@
 /*   By: antouba <antouba@student.42berlin.de>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 16:26:00 by antouba           #+#    #+#             */
-/*   Updated: 2026/12/23 14:57:26 by antouba          ###   ########.fr       */
+/*   Updated: 2026/12/23 15:52:47 by antouba          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,9 +20,24 @@ t_bool	is_valid_strategy(char *str)
 		|| is_ss_eq(str, "--adaptive"));
 }
 
-t_bool	is_valid_num(char *str) // should make this more rigorous
+t_bool	is_within_range(char *str_num)
 {
-	if (ft_atoi(str) == 0 && str[0] != '0')
+	if (ft_strlen(str_num) < ft_strlen("2147483647")
+		|| ft_strcmp("2147483647", str_num) >= 0)
+		return (TRUE);
+	if (str_num[0] == '-')
+	{
+		if (ft_strlen(str_num) < ft_strlen("-2147483648")
+			|| ft_strcmp("-2147483648", str_num) >= 0)
+			return (TRUE);
+	}
+	return (FALSE);
+}
+
+t_bool	is_valid_num(char *str)
+{
+	if ((ft_atoi(str) == 0 && str[0] != '0') || !is_within_range(str)
+		|| num_length(ft_atoi(str)) != ft_strlen(str)) // input like 123foo is not valid
 		return (FALSE);
 	return (TRUE);
 }
