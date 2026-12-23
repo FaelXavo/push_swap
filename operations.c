@@ -6,7 +6,7 @@
 /*   By: antouba <antouba@student.42berlin.de>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 17:59:00 by rafxavie          #+#    #+#             */
-/*   Updated: 2026/12/23 14:05:58 by antouba          ###   ########.fr       */
+/*   Updated: 2026/12/23 17:51:57 by rafxavie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,8 +36,10 @@ ssize_t	push(t_stack *s1, t_stack *s2)
 		return (0);
 	s1->data[get_previous_index(s1->top, s1->length)] = s2->data[s2->top];
 	reverse_rotate(s1);	
+	s1->size++;
 	s2->data[s2->top] = 0;
 	rotate(s2);
+	s2->size--;
 	return (1);
 }
 
