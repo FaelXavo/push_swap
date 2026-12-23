@@ -6,7 +6,7 @@
 /*   By: antouba <antouba@student.42berlin.de>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 16:26:00 by antouba           #+#    #+#             */
-/*   Updated: 2026/12/22 17:06:29 by antouba          ###   ########.fr       */
+/*   Updated: 2026/12/23 14:05:35 by antouba          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,19 +45,25 @@ t_bool	is_valid_input(int length, char **nums)
 	return (TRUE);
 }
 
-int	*parse(int argc, char **argv)
+int	*atoi_arr(int len, char *str_arr[])
 {
-	int	*nums;
-	int	i;
+	int i = 0;
+	int	*int_arr;
 
-	if (!is_valid_input(argc - 1, &argv[1]))
+	int_arr = (int *)malloc(len * sizeof(int));
+	if (!int_arr)
 		return (NULL);
-	nums = malloc(sizeof(int) * (argc - 1));
-	i = 0;
-	while (i < argc - 1)
+	while (i < len)
 	{
-		nums[i] = ft_atoi(argv[1 + i]);
+		int_arr[i] = ft_atoi(str_arr[i]);
 		i++;
 	}
-	return (nums);
+	return int_arr;
+}
+
+int	*parse(int argc, char **argv)
+{
+	if (!is_valid_input(argc - 1, &argv[1]))
+		return (NULL);
+	return (atoi_arr(argc - 1, &argv[1]));
 }

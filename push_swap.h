@@ -6,7 +6,7 @@
 /*   By: antouba <antouba@student.42berlin.de>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 16:31:32 by rafxavie          #+#    #+#             */
-/*   Updated: 2026/12/22 19:48:40 by rafxavie         ###   ########.fr       */
+/*   Updated: 2026/12/23 13:56:50 by antouba          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,8 @@ typedef struct	s_stack
 }					t_stack;
 
 double	compute_disorder(t_stack a);
+
+int	*parse(int argc, char **argv);
 
 ssize_t	swap(t_stack *s);
 ssize_t	push(t_stack *s, t_stack *s2);

@@ -6,7 +6,7 @@
 /*   By: antouba <antouba@student.42berlin.de>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 16:31:26 by rafxavie          #+#    #+#             */
-/*   Updated: 2026/12/22 19:49:53 by rafxavie         ###   ########.fr       */
+/*   Updated: 2026/12/23 13:57:12 by antouba          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,26 +33,12 @@ static void print_stacks(int len, t_stack a, t_stack b)
 	ft_printf("\n");
 } 
 
-static int	*atoi_arr(int len, char *str_arr[])
-{
-	int i = 0;
-	int	*int_arr;
-
-	int_arr = (int *)malloc(len * sizeof(int));
-	while (i < len)
-	{
-		int_arr[i] = ft_atoi(str_arr[i]);
-		i++;
-	}
-	return int_arr;
-}
-
 int main(int argc, char *argv[])
 {
 	t_stack a;
 	t_stack b;
 
-	a.data = atoi_arr(argc - 1, argv + 1);
+	a.data = parse(argc, argv);
 	a.length = argc - 1;
 	a.size = argc - 1;
 	a.top = 0;

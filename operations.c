@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   operations.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: rafxavie <rafxavie@student.42berlin.d      +#+  +:+       +#+        */
+/*   By: antouba <antouba@student.42berlin.de>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 17:59:00 by rafxavie          #+#    #+#             */
-/*   Updated: 2026/12/22 20:02:13 by rafxavie         ###   ########.fr       */
+/*   Updated: 2026/12/23 14:05:58 by antouba          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,8 +30,6 @@ ssize_t swap(t_stack *s)
 
 ssize_t	push(t_stack *s1, t_stack *s2)
 {
-	int	second_index;
-
 	if (s1 == NULL || s2 == NULL)
 		return (-1);
 	if (s2->size == 0)
