@@ -6,7 +6,7 @@
 /*   By: antouba <antouba@student.42berlin.de>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/23 17:26:49 by antouba           #+#    #+#             */
-/*   Updated: 2026/12/23 17:31:08 by antouba          ###   ########.fr       */
+/*   Updated: 2026/12/23 17:33:00 by antouba          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,10 +14,10 @@
 
 double	compute_disorder(t_stack a)
 {
-	int	i;
-	int	j;
-	int	mistakes;
-	int	total_pairs;
+	int		i;
+	int		j;
+	double	mistakes;
+	double	total_pairs;
 
 	mistakes = 0;
 	total_pairs = 0;
