@@ -1,23 +1,23 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   operators.c                                        :+:      :+:    :+:   */
+/*   ft_helper.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: rafxavie <rafxavie@student.42berlin.d      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/22 16:31:39 by rafxavie          #+#    #+#             */
-/*   Updated: 2026/12/22 16:31:41 by rafxavie         ###   ########.fr       */
+/*   Created: 2026/12/22 18:11:11 by rafxavie          #+#    #+#             */
+/*   Updated: 2026/12/22 19:49:07 by rafxavie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-int test (int a)
+#include "push_swap.h"
+
+int	get_next_index(int i, int len)
 {
-	return a;
+	return ((i + 1) % len);
 }
 
-
-int main ()
+int	get_previous_index(int i, int len)
 {
-	test();
+	return ((i + len - 1) % len);
 }
-

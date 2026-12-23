@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: rafxavie <rafxavie@student.42berlin.d      +#+  +:+       +#+        */
+/*   By: antouba <antouba@student.42berlin.de>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 16:31:32 by rafxavie          #+#    #+#             */
-/*   Updated: 2026/12/22 16:31:33 by rafxavie         ###   ########.fr       */
+/*   Updated: 2026/12/22 19:48:40 by rafxavie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,22 +18,30 @@
 typedef struct	s_stack
 {
 	int		*data;
-	int		*length;
+	int		length;
 	int		size;
-	int		top_index;
+	int		top;
 }					t_stack;
 
-ssize_t	sa(t_stack a, t_stack b);
-ssize_t	sb(t_stack a, t_stack b);
+double	compute_disorder(t_stack a);
+
+ssize_t	swap(t_stack *s);
+ssize_t	push(t_stack *s, t_stack *s2);
+ssize_t rotate(t_stack *s);
+ssize_t reverse_rotate(t_stack *s);
+int		get_next_index(int i, int len);
+int		get_previous_index(int i, int len);
+
+ssize_t	sa(t_stack a);
+ssize_t	sb(t_stack b);
 ssize_t	ss(t_stack a, t_stack b);
 ssize_t	pa(t_stack a, t_stack b);
 ssize_t	pb(t_stack a, t_stack b);
-ssize_t	ra(t_stack a, t_stack b);
-ssize_t	rb(t_stack a, t_stack b);
+ssize_t	ra(t_stack a);
+ssize_t	rb(t_stack b);
 ssize_t	rr(t_stack a, t_stack b);
-ssize_t	rra(t_stack a, t_stack b);
-ssize_t	rrb(t_stack a, t_stack b);
+ssize_t	rra(t_stack a);
+ssize_t	rrb(t_stack b);
 ssize_t	rrr(t_stack a, t_stack b);
-double	compute_disorder(t_stack a);
 
 #endif
