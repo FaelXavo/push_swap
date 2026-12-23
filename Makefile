@@ -19,9 +19,11 @@ ${NAME}: ${OBJS}
 		$(CC) $(OBJS) $(LIBFT) -o $(NAME)
 
 clean:
+		make -C ./libft clean
 		rm -f $(OBJS)
 
 fclean: clean
+		make -C ./libft fclean
 		rm -f $(NAME)
 
 re: fclean all
