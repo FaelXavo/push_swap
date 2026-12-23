@@ -6,7 +6,7 @@
 /*   By: antouba <antouba@student.42berlin.de>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 16:31:32 by rafxavie          #+#    #+#             */
-/*   Updated: 2026/12/23 13:56:50 by antouba          ###   ########.fr       */
+/*   Updated: 2026/12/23 14:30:47 by antouba          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,10 @@
 # define PUSH_SWAP_H
 
 #include "libft/libft.h"
+
+typedef enum e_BOOL {
+	FALSE, TRUE
+} t_bool;
 
 typedef struct	s_stack
 {
