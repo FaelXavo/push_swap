@@ -6,7 +6,7 @@
 /*   By: rafxavie <rafxavie@student.42berlin.d      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/23 18:03:30 by rafxavie          #+#    #+#             */
-/*   Updated: 2026/12/23 18:53:14 by rafxavie         ###   ########.fr       */
+/*   Updated: 2026/12/23 19:10:08 by rafxavie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,32 +21,34 @@ static void value_swap(stack *a, int i, int j)
 	a->data[j] = temp;
 }
 
-static int fix_partition(t_stack *a, int pivot, int start, int end)
+static int fix_partition(t_stack *a, int start, int end)
 {
 	int	i;
-	int	j;
-	int	pivot;
 
-	pivot = get_previous_index(a->top);
-	j = a->top;
-	i = get_previous_index(j, a->length);
+	i = get_previous_index(start, a->length);
 
-	while(j != pivot)
+	while(start != end)
 	{
-		if (j < pivot)
+		if (a->[start] < a->[end])
 		{
 			i = get_next_index(i, a->length);
-			value_swap(a, i, j);		
+			value_swap(a, i, start);		
 		}
-		j = get_next_index(j, a->length);
+		start = get_next_index(start, a->length);
 	}
 	i = get_next_index(i, a->length);
-	value_swap(a, i, pivot);
+	value_swap(a, i, end);
 	return (i);
 }
 
-int	*quicksort(t_stack *a, int pivot)
+void	quicksort(t_stack *a, int start, int end)
 {
-	pivot =	fix_partition(a, pivot); 
-	quicksort(a, pivot);
+	int pivot;
+
+	if (end - start < 2)
+		return;
+
+	pivot =	fix_partition(a, start, end); 
+	quicksort(a, start, pivot);
+	quicksort(a, pivot + 1, end);
 }
