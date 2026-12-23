@@ -6,7 +6,7 @@
 /*   By: antouba <antouba@student.42berlin.de>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 16:31:26 by rafxavie          #+#    #+#             */
-/*   Updated: 2026/12/23 13:57:12 by antouba          ###   ########.fr       */
+/*   Updated: 2026/12/23 14:53:36 by antouba          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,6 +39,11 @@ int main(int argc, char *argv[])
 	t_stack b;
 
 	a.data = parse(argc, argv);
+	if (!a.data)
+	{
+		ft_printf("ERROR\n");
+		return (1);
+	}
 	a.length = argc - 1;
 	a.size = argc - 1;
 	a.top = 0;

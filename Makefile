@@ -6,6 +6,7 @@ CC = cc -Wall -Wextra -Werror
 
 SRCS =	push_swap.c \
 		parse.c \
+		parse_utils.c \
 		operations.c \
 		helpers.c
 

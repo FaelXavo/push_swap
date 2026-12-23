@@ -6,37 +6,43 @@
 /*   By: antouba <antouba@student.42berlin.de>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 16:26:00 by antouba           #+#    #+#             */
-/*   Updated: 2026/12/23 14:05:35 by antouba          ###   ########.fr       */
+/*   Updated: 2026/12/23 14:57:26 by antouba          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft/libft.h"
+#include "push_swap.h"
 
-typedef enum e_BOOL {
-	FALSE, TRUE
-} t_bool;
-
-int	max(int n1, int n2)
+t_bool	is_valid_strategy(char *str)
 {
-	if (n1 > n2)
-		return (n1);
-	return (n2);
+	return (is_ss_eq(str, "--simple")
+		|| is_ss_eq(str, "--medium")
+		|| is_ss_eq(str, "--complex")
+		|| is_ss_eq(str, "--adaptive"));
 }
 
-t_bool	is_valid_input(int length, char **nums)
+t_bool	is_valid_num(char *str) // should make this more rigorous
+{
+	if (ft_atoi(str) == 0 && str[0] != '0')
+		return (FALSE);
+	return (TRUE);
+}
+
+t_bool	is_valid_input(int length, char **strs)
 {
 	int	i;
 	int	j;
 
 	i = 0;
+	if (is_valid_strategy(strs[0]))
+		i++;
 	while (i < length)
 	{
-		if (ft_atoi(nums[i]) == 0 && nums[i][0] != '0') // should make this test rigorous
+		if (!is_valid_num(strs[i]))
 			return (FALSE);
 		j = 0;
 		while (j < i)
 		{
-			if (!ft_strncmp(nums[j], nums[i], max(ft_strlen(nums[j]), ft_strlen(nums[i]))))
+			if (is_ss_eq(strs[j], strs[i]))
 				return (FALSE);
 			j++;
 		}
