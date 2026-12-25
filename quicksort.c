@@ -12,7 +12,7 @@
 
 #include "push_swap.h"
 
-static void value_swap(stack *a, int i, int j)
+static	void	value_swap(stack *a, int i, int j)
 {
 	int	temp;
 
@@ -29,10 +29,10 @@ static int fix_partition(t_stack *a, int start, int end)
 
 	while(start != end)
 	{
-		if (a->[start] < a->[end])
+		if (a->data[start] < a->data[end])
 		{
 			i = get_next_index(i, a->length);
-			value_swap(a, i, start);		
+			value_swap(a, i, start);
 		}
 		start = get_next_index(start, a->length);
 	}
@@ -48,7 +48,7 @@ void	quicksort(t_stack *a, int start, int end)
 	if (end - start < 2)
 		return;
 
-	pivot =	fix_partition(a, start, end); 
+	pivot =	fix_partition(a, start, end);
 	quicksort(a, start, pivot);
 	quicksort(a, pivot + 1, end);
 }

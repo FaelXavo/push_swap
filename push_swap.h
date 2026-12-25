@@ -19,7 +19,7 @@ typedef enum e_BOOL {
 	FALSE, TRUE
 } t_bool;
 
-typedef struct	s_stack
+typedef struct s_stack
 {
 	int		*data;
 	int		length;
@@ -37,8 +37,8 @@ double	compute_disorder(t_stack a);
 
 ssize_t	swap(t_stack *s);
 ssize_t	push(t_stack *s, t_stack *s2);
-ssize_t rotate(t_stack *s);
-ssize_t reverse_rotate(t_stack *s);
+ssize_t	rotate(t_stack *s);
+ssize_t	reverse_rotate(t_stack *s);
 int		get_next_index(int i, int len);
 int		get_previous_index(int i, int len);
 

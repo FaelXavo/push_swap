@@ -37,7 +37,7 @@ ssize_t push(t_stack *s1, t_stack *s2)
 	if (s2->size == 0)
 		return (0);
 	s1->top = get_previous_index(s1->top, s1->length);
-	s1->data[get_previous_index(s1->top, s1->length)] = s2->data[s2->top];
+	s1->data[s1->top] = s2->data[s2->top];
 	s1->size++;
 	s2->size--;
 	s2->top = get_next_index(s2->top, s2->length);
