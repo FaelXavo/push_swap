@@ -14,9 +14,11 @@
 
 ssize_t swap(t_stack *s)
 {
-	int	temp_top;
-	int	second_index;
+	int temp_top;
+	int second_index;
 
+	if (s == NULL)
+		return (-1);
 	if (s->size <= 1)
 		return (0);
 	if (s == NULL)
@@ -28,33 +30,48 @@ ssize_t swap(t_stack *s)
 	return (1);
 }
 
-ssize_t	push(t_stack *s1, t_stack *s2)
+ssize_t push(t_stack *s1, t_stack *s2)
 {
 	if (s1 == NULL || s2 == NULL)
 		return (-1);
 	if (s2->size == 0)
 		return (0);
+	s1->top = get_previous_index(s1->top, s1->length);
 	s1->data[get_previous_index(s1->top, s1->length)] = s2->data[s2->top];
-	reverse_rotate(s1);	
 	s1->size++;
-	s2->data[s2->top] = 0;
-	rotate(s2);
 	s2->size--;
+	s2->top = get_next_index(s2->top, s2->length);
 	return (1);
 }
 
 ssize_t rotate(t_stack *s)
 {
+	int new_top;
+	int after_last_index;
+
 	if (s == NULL)
 		return (-1);
-	s->top = get_next_index(s->top, s->length);
+	if (s->size < 2)
+		return (0);
+	after_last_index = (s->top + s->size) % s->length;
+	new_top = get_next_index(s->top, s->length);
+	s->data[after_last_index] = s->data[s->top];
+	s->top = new_top;
 	return (1);
 }
 
 ssize_t reverse_rotate(t_stack *s)
 {
+	int last_index;
+	int new_top;
+
 	if (s == NULL)
 		return (-1);
-	s->top = get_previous_index(s->top, s->length);
+	if (s->size < 2)
+		return (0);
+	last_index = (s->top + s->size - 1) % s->length;
+	new_top = get_previous_index(s->top, s->length);
+	s->data[new_top] = s->data[last_index];
+	s->top = new_top;
 	return (1);
 }
