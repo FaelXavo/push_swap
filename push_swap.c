@@ -10,28 +10,32 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h" 
+#include "push_swap.h"
 
-static void print_stacks(int len, t_stack a, t_stack b)
+static void	print_stack_value(const t_stack *s, int row)
 {
-	int i;
-	int	x;
-	int	y;
+	if (row < s->size)
+		ft_printf("%d", s->data[((size_t)s->top + row) % s->length]);
+	else
+		ft_printf("_");
+}
 
-	i = 0;
-	x = a.top;
-	y = b.top;
+static void	print_stacks(const t_stack *a, const t_stack *b)
+{
+	int	row;
 
-	ft_printf("a\tb:\n");
-	while(i < len)
+	row = 0;
+	ft_printf("a\tb\n");
+	while (row < a->size || row < b->size)
 	{
-		ft_printf("%d\t%d\n", a.data[x], b.data[y]);
-		i++;
-		x = get_next_index(x, len);
-		y = get_next_index(y, len);
+		print_stack_value(a, row);
+		ft_printf("\t");
+		print_stack_value(b, row);
+		ft_printf("\n");
+		row++;
 	}
 	ft_printf("\n");
-} 
+}
 
 int main(int argc, char *argv[])
 {
@@ -47,19 +51,21 @@ int main(int argc, char *argv[])
 	a.length = argc - 1;
 	a.size = argc - 1;
 	a.top = 0;
-	
+
 	b.data = (int *)malloc((argc - 1) * sizeof(int));
 	b.length = argc - 1;
 	b.size = 0;
 	b.top = 0;
 
-	print_stacks(argc -1, a, b);	
+	print_stacks(&a, &b);
+	rotate(&a);
+	print_stacks(&a, &b);
 	push(&b, &a);
-	print_stacks(argc -1, a, b);	
-	push(&b, &a);
-	print_stacks(argc -1, a, b);	
-	push(&b, &a);
-	print_stacks(argc - 1, a, b);
+	print_stacks(&a, &b);
+	swap(&b);
+	print_stacks(&a, &b);
+	push(&a, &b);
+	print_stacks(&a, &b);
 
 	free(a.data);
 	free(b.data);
