@@ -42,16 +42,17 @@ ssize_t	reverse_rotate(t_stack *s);
 int		get_next_index(int i, int len);
 int		get_previous_index(int i, int len);
 
-ssize_t	sa(t_stack a);
-ssize_t	sb(t_stack b);
-ssize_t	ss(t_stack a, t_stack b);
-ssize_t	pa(t_stack a, t_stack b);
-ssize_t	pb(t_stack a, t_stack b);
-ssize_t	ra(t_stack a);
-ssize_t	rb(t_stack b);
-ssize_t	rr(t_stack a, t_stack b);
-ssize_t	rra(t_stack a);
-ssize_t	rrb(t_stack b);
-ssize_t	rrr(t_stack a, t_stack b);
+ssize_t	print_operation(ssize_t result, char *instruction);
+ssize_t	sa(t_stack *a);
+ssize_t	sb(t_stack *b);
+ssize_t	ss(t_stack *a, t_stack *b);
+ssize_t	pa(t_stack *a, t_stack *b);
+ssize_t	pb(t_stack *a, t_stack *b);
+ssize_t	ra(t_stack *a);
+ssize_t	rb(t_stack *b);
+ssize_t	rr(t_stack *a, t_stack *b);
+ssize_t	rra(t_stack *a);
+ssize_t	rrb(t_stack *b);
+ssize_t	rrr(t_stack *a, t_stack *b);
 
 #endif
