@@ -21,13 +21,12 @@ static	void	value_swap(stack *a, int i, int j)
 	a->data[j] = temp;
 }
 
-static int fix_partition(t_stack *a, int start, int end)
+static	int	fix_partition(t_stack *a, int start, int end)
 {
 	int	i;
 
 	i = get_previous_index(start, a->length);
-
-	while(start != end)
+	while (start != end)
 	{
 		if (a->data[start] < a->data[end])
 		{
@@ -43,12 +42,11 @@ static int fix_partition(t_stack *a, int start, int end)
 
 void	quicksort(t_stack *a, int start, int end)
 {
-	int pivot;
+	int	pivot;
 
 	if (end - start < 2)
-		return;
-
-	pivot =	fix_partition(a, start, end);
+		return ;
+	pivot = fix_partition(a, start, end);
 	quicksort(a, start, pivot);
 	quicksort(a, pivot + 1, end);
 }

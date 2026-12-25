@@ -12,10 +12,10 @@
 
 #include "push_swap.h"
 
-ssize_t swap(t_stack *s)
+ssize_t	swap(t_stack *s)
 {
-	int temp_top;
-	int second_index;
+	int	temp_top;
+	int	second_index;
 
 	if (s == NULL)
 		return (-1);
@@ -30,7 +30,7 @@ ssize_t swap(t_stack *s)
 	return (1);
 }
 
-ssize_t push(t_stack *s1, t_stack *s2)
+ssize_t	push(t_stack *s1, t_stack *s2)
 {
 	if (s1 == NULL || s2 == NULL)
 		return (-1);
@@ -44,10 +44,10 @@ ssize_t push(t_stack *s1, t_stack *s2)
 	return (1);
 }
 
-ssize_t rotate(t_stack *s)
+ssize_t	rotate(t_stack *s)
 {
-	int new_top;
-	int after_last_index;
+	int	new_top;
+	int	after_last_index;
 
 	if (s == NULL)
 		return (-1);
@@ -60,10 +60,10 @@ ssize_t rotate(t_stack *s)
 	return (1);
 }
 
-ssize_t reverse_rotate(t_stack *s)
+ssize_t	reverse_rotate(t_stack *s)
 {
-	int last_index;
-	int new_top;
+	int	last_index;
+	int	new_top;
 
 	if (s == NULL)
 		return (-1);

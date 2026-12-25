@@ -37,10 +37,10 @@ static void	print_stacks(const t_stack *a, const t_stack *b)
 	ft_printf("\n");
 }
 
-int main(int argc, char *argv[])
+int	main(int argc, char *argv[])
 {
-	t_stack a;
-	t_stack b;
+	t_stack	a;
+	t_stack	b;
 
 	a.data = parse(argc, argv);
 	if (!a.data)
@@ -51,12 +51,10 @@ int main(int argc, char *argv[])
 	a.length = argc - 1;
 	a.size = argc - 1;
 	a.top = 0;
-
 	b.data = (int *)malloc((argc - 1) * sizeof(int));
 	b.length = argc - 1;
 	b.size = 0;
 	b.top = 0;
-
 	print_stacks(&a, &b);
 	rotate(&a);
 	print_stacks(&a, &b);
@@ -66,7 +64,6 @@ int main(int argc, char *argv[])
 	print_stacks(&a, &b);
 	push(&a, &b);
 	print_stacks(&a, &b);
-
 	free(a.data);
 	free(b.data);
 }
