@@ -3,50 +3,68 @@
 /*                                                        :::      ::::::::   */
 /*   quicksort.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: rafxavie <rafxavie@student.42berlin.d      +#+  +:+       +#+        */
+/*   By: rafxavie <rafxavie@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/23 18:03:30 by rafxavie          #+#    #+#             */
-/*   Updated: 2026/12/23 19:10:08 by rafxavie         ###   ########.fr       */
+/*   Updated: 2026/12/28 21:47:32 by rafxavie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static	void	value_swap(stack *a, int i, int j)
-{
-	int	temp;
-
-	temp = a->data[i];
-	a->data[i] = a->data[j];
-	a->data[j] = temp;
-}
-
-static	int	fix_partition(t_stack *a, int start, int end)
+static	int	partition_a(t_stack *a, t_stack *b, int n)
 {
 	int	i;
+	int pivot;
 
-	i = get_previous_index(start, a->length);
-	while (start != end)
+	if (n <= 1)
+		return (0);
+	i = 0;
+	pivot = a->data[(a->top + n - 1) % a->length];
+	while (n > 1)
 	{
-		if (a->data[start] < a->data[end])
+		if (a->data[a->top] < pivot)
 		{
-			i = get_next_index(i, a->length);
-			value_swap(a, i, start);
+			pb(a, b);
+			i++;
 		}
-		start = get_next_index(start, a->length);
+		else
+			ra(a);
+		n--;
 	}
-	i = get_next_index(i, a->length);
-	value_swap(a, i, end);
 	return (i);
 }
 
-void	quicksort(t_stack *a, int start, int end)
+static void revert_a(t_stack *a, int count)
 {
-	int	pivot;
+	if (count == a->size)
+		return;
+	while (count > 0)
+	{
+		rra(a);
+		count--;
+	}
+}
 
-	if (end - start < 2)
-		return ;
-	pivot = fix_partition(a, start, end);
-	quicksort(a, start, pivot);
-	quicksort(a, pivot + 1, end);
+void	quicksort(t_stack *a, t_stack *b, int n)
+{
+	int	i;
+	int sent;
+	int rotations;
+
+	if (n <= 1)
+		return;
+	sent = partition_a(a, b, n);
+	rotations = n - sent - 1;
+	pb(a, b);
+	revert_a(a, rotations);
+	quicksort(a, b, rotations);
+	pa(a, b);
+	i = sent;
+	while (i > 0)
+	{
+		pa(a, b);
+		i--;
+	}
+	quicksort(a, b, sent);
 }
