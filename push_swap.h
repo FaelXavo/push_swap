@@ -34,6 +34,7 @@ size_t	num_length(int n);
 int		*parse(int argc, char **argv);
 
 double	compute_disorder(t_stack a);
+void	quicksort(t_stack *a, t_stack *b, int n);
 
 ssize_t	swap(t_stack *s);
 ssize_t	push(t_stack *s, t_stack *s2);
