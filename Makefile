@@ -2,28 +2,42 @@ NAME = push_swap
 
 LIBFT = ./libft/libft.a
 
-CC = cc -Wall -Wextra -Werror
+CC = cc
+CFLAGS = -Wall -Wextra -Werror -g
 
 SRCS =	push_swap.c \
+		quicksort.c \
 		parse.c \
 		parse_utils.c \
 		operations.c \
+		swap.c \
+		rotate.c \
+		reverse.c \
+		push.c \
 		helpers.c
 
 OBJS := $(SRCS:.c=.o)
 
-all: ${NAME}
+all: $(NAME)
 
-${NAME}: ${OBJS}
-		make -C ./libft
-		$(CC) $(OBJS) $(LIBFT) -o $(NAME)
+$(NAME): $(OBJS) $(LIBFT)
+	$(CC) $(CFLAGS) $(OBJS) $(LIBFT) -o $@
+
+%.o: %.c push_swap.h libft/libft.h
+	$(CC) $(CFLAGS) -c $< -o $@
+
+$(LIBFT): FORCE
+	$(MAKE) -C ./libft
 
 clean:
-		make -C ./libft clean
-		rm -f $(OBJS)
+	$(MAKE) -C ./libft clean
+	$(RM) $(OBJS)
 
-fclean: clean
-		make -C ./libft fclean
-		rm -f $(NAME)
+fclean:
+	$(MAKE) -C ./libft fclean
+	$(RM) $(OBJS) $(NAME)
 
-re: fclean all
+re: fclean
+	$(MAKE) all
+
+.PHONY: all clean fclean re FORCE
