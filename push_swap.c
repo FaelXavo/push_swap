@@ -6,7 +6,7 @@
 /*   By: antouba <antouba@student.42berlin.de>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 16:31:26 by rafxavie          #+#    #+#             */
-/*   Updated: 2026/12/23 14:53:36 by antouba          ###   ########.fr       */
+/*   Updated: 2026/12/29 06:26:18 by antouba          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,6 +47,12 @@ int main(int argc, char *argv[])
 	a.length = argc - 1;
 	a.size = argc - 1;
 	a.top = 0;
+
+	if (is_sorted(a))
+	{
+		ft_printf("it's already sorted/pseudo-sorted\n");
+		return (0);
+	}
 	
 	b.data = (int *)malloc((argc - 1) * sizeof(int));
 	b.length = argc - 1;

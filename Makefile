@@ -2,9 +2,10 @@ NAME = push_swap
 
 LIBFT = ./libft/libft.a
 
-CC = cc -Wall -Wextra -Werror
+CC = cc -Wall -Wextra -Werror -g
 
 SRCS =	push_swap.c \
+		bubble_sort.c \
 		parse.c \
 		parse_utils.c \
 		operations.c \
