@@ -6,7 +6,7 @@
 /*   By: antouba <antouba@student.42berlin.de>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/23 18:17:58 by antouba           #+#    #+#             */
-/*   Updated: 2026/12/29 06:24:19 by antouba          ###   ########.fr       */
+/*   Updated: 2026/12/29 07:40:07 by antouba          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,16 +46,28 @@ t_bool	is_sorted(t_stack a)
 	return (TRUE);
 }
 
+// typedef ssize_t	(*op)(t_stack *s);
+
 void	bubble_sort(t_stack *a, t_stack *b)
 {
 	int	i;
+	// op	s;
 
 	i = 0;
 	(void)b;
 	while (!is_sorted(*a))
 	{
-		if (a->data[i] > a->data[i + 1])
-			swap(a);
-		rotate(a);
+		if (a->data[a->top] > a->data[(a->top + 1) % a->length])
+			sa(a);
+		ra(a);
 	}
+
+	// if (smallest_number_index(*a) < a->length / 2)
+	// 	s = ra;
+	// else
+	// 	s = rra;
+	// while (smallest_number_index(*a) != 0)
+	// {
+	// 	s(a);
+	// }
 }
