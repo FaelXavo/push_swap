@@ -14,7 +14,9 @@ SRCS =	push_swap.c \
 		rotate.c \
 		reverse.c \
 		push.c \
-		helpers.c
+		helpers.c\
+		compute_disorder.c\
+		adaptivesort.c
 
 OBJS := $(SRCS:.c=.o)
 

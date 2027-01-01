@@ -6,11 +6,12 @@
 /*   By: rafxavie <rafxavie@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 16:31:26 by rafxavie          #+#    #+#             */
-/*   Updated: 2026/12/28 14:10:51 by rafxavie         ###   ########.fr       */
+/*   Updated: 2027/01/01 19:23:26 by rafxavie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+#include <stdio.h>
 
 static t_bool	init_stacks(t_stack *a, t_stack *b, int argc, char **argv)
 {
@@ -42,7 +43,8 @@ int	main(int argc, char **argv)
 		return (0);
 	if (!init_stacks(&a, &b, argc, argv))
 		return (1);
-	quicksort(&a, &b, a.size);
+	//quicksort(&a, &b, a.size);
+	adaptive_sort(&a, &b);
 	free(a.data);
 	free(b.data);
 	return (0);

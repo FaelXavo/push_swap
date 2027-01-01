@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: antouba <antouba@student.42berlin.de>      +#+  +:+       +#+        */
+/*   By: rafxavie <rafxavie@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 16:31:32 by rafxavie          #+#    #+#             */
-/*   Updated: 2026/12/23 15:51:52 by antouba          ###   ########.fr       */
+/*   Updated: 2027/01/01 19:22:49 by rafxavie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,6 +35,7 @@ int		*parse(int argc, char **argv);
 
 double	compute_disorder(t_stack a);
 void	quicksort(t_stack *a, t_stack *b, int n);
+void	adaptive_sort(t_stack *a, t_stack *b);
 
 ssize_t	swap(t_stack *s);
 ssize_t	push(t_stack *s, t_stack *s2);
