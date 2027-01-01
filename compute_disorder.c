@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   compute_disorder.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: antouba <antouba@student.42berlin.de>      +#+  +:+       +#+        */
+/*   By: rafxavie <rafxavie@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/23 17:26:49 by antouba           #+#    #+#             */
-/*   Updated: 2026/12/23 17:33:00 by antouba          ###   ########.fr       */
+/*   Updated: 2027/01/01 19:17:02 by rafxavie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,9 @@ double	compute_disorder(t_stack a)
 			total_pairs++;
 			if (a.data[i] > a.data[j])
 				mistakes++;
+			j++;
 		}
+		i++;
 	}
 	return (mistakes / total_pairs);
 }
